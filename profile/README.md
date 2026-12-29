@@ -1,24 +1,31 @@
 # Tuxery
 
-**Tuxery** is a modern, agnostic App Store for Linux. It aggregates and merges packages from
-Flatpak (Flathub), Snap (Snapcraft), AppImage, native (`.deb`, `.rpm`, ...) and other sources
-into a single unified search engine — with one card per app, not one per source.
+**Tuxery** is a free site that lists apps and games for Linux. For each one, it shows the ways
+to install it and sends you to the store that provides it.
 
-The GitHub organization is currently being bootstrapped. The first repositories establish the
-shared foundation before the product repository grows:
+Tuxery doesn't sell, install or host anything itself. It reads the lists of Flathub, the Snap
+Store, the AppImage community, game stores and some twenty distributions. It then recognizes the
+same app across all of them and shows it once, on one card.
+
+The site is in private beta.
+
+## Repositories
 
 | Repository | Role |
 | --- | --- |
-| [`.github`](https://github.com/tuxery/.github) | Shared GitHub defaults, community files, and org profile |
+| [`app`](https://github.com/tuxery/app) | The website |
+| [`catalog`](https://github.com/tuxery/catalog) | The data: the code that reads each source, groups the same app into one card and publishes the result |
+| [`.github`](https://github.com/tuxery/.github) | Shared GitHub defaults, community files, and this profile |
 | [`.dev`](https://github.com/tuxery/.dev) | Shared VS Code workspace, devcontainer, and AI guidance |
-| [`app`](https://github.com/tuxery/app) | The product: search UI, matching engine, source connectors |
 
-## Direction
+The code is free software, under the AGPL-3.0-or-later license.
 
-- one unified card per app, deduplicated across Flatpak/Snap/AppImage/native
-- a scoring/matching engine (name distance, app IDs, icon filenames) to group duplicates
-- a clean, minimalist search-first UI (Qwik)
-- eventually, a public API other frontends and distros can build on
+## Principles
+
+- No favorite distribution. Every source is shown side by side.
+- One card per app, however many places offer it.
+- Everything shown comes from a source. Nothing is made up.
+- Nothing is installed through Tuxery. Every Install button sends you to the source itself.
 
 ## Roadmap
 
